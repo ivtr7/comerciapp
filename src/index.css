@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary - Turquesa/Teal */
+    --primary: 174 72% 40%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 174 72% 50%;
+    
+    /* Accent - Coral */
+    --accent: 12 80% 55%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Background */
+    --background: 210 20% 98%;
+    --foreground: 220 20% 20%;
+    
+    /* Cards */
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 20%;
+    
+    /* Glass Effect */
+    --glass: 0 0% 100%;
+    --glass-border: 0 0% 100%;
+    
+    /* Muted */
+    --muted: 210 15% 92%;
+    --muted-foreground: 220 10% 45%;
+    
+    /* Secondary */
+    --secondary: 210 15% 95%;
+    --secondary-foreground: 220 20% 25%;
+    
+    /* States */
+    --success: 152 70% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 45 90% 50%;
+    --warning-foreground: 0 0% 10%;
+    --info: 200 80% 50%;
+    --info-foreground: 0 0% 100%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Border & Input */
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 174 72% 40%;
+    
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 20%;
+    
+    --radius: 1rem;
+    
+    /* Sidebar */
+    --sidebar-background: 174 72% 35%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 174 72% 35%;
+    --sidebar-accent: 174 72% 45%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 174 50% 50%;
+    --sidebar-ring: 0 0% 100%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(174 72% 40%), hsl(174 72% 55%));
+    --gradient-accent: linear-gradient(135deg, hsl(12 80% 55%), hsl(12 80% 65%));
+    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6));
+    --gradient-background: linear-gradient(180deg, hsl(210 20% 98%) 0%, hsl(200 30% 95%) 100%);
+    
+    /* Shadows */
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.12);
+    --shadow-glow: 0 0 40px hsl(174 72% 40% / 0.3);
+  }
+
+  .dark {
+    --primary: 174 72% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 174 72% 60%;
+    
+    --accent: 12 80% 60%;
+    --accent-foreground: 0 0% 100%;
+    
+    --background: 220 25% 10%;
+    --foreground: 210 20% 95%;
+    
+    --card: 220 25% 14%;
+    --card-foreground: 210 20% 95%;
+    
+    --glass: 220 25% 15%;
+    --glass-border: 220 20% 25%;
+    
+    --muted: 220 20% 18%;
+    --muted-foreground: 210 15% 60%;
+    
+    --secondary: 220 20% 16%;
+    --secondary-foreground: 210 20% 90%;
+    
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 174 72% 50%;
+    
+    --popover: 220 25% 12%;
+    --popover-foreground: 210 20% 95%;
+    
+    --sidebar-background: 220 25% 8%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 174 72% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 25% 15%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 174 72% 50%;
+
+    --gradient-glass: linear-gradient(135deg, rgba(30,35,45,0.9), rgba(30,35,45,0.6));
+    --gradient-background: linear-gradient(180deg, hsl(220 25% 10%) 0%, hsl(220 30% 8%) 100%);
+    
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  }
+  
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  }
+  
+  .glass-subtle {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(174 72% 40%), hsl(174 72% 55%));
+  }
+  
+  .gradient-accent {
+    background: linear-gradient(135deg, hsl(12 80% 55%), hsl(12 80% 65%));
+  }
+  
+  .shadow-glow {
+    box-shadow: 0 0 40px hsl(174 72% 40% / 0.3);
+  }
+  
+  .text-gradient-primary {
+    background: linear-gradient(135deg, hsl(174, 72%, 40%), hsl(174, 72%, 55%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+  
+  .animate-slide-down {
+    animation: slideDown 0.6s ease-out forwards;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
